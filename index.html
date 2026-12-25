@@ -31,62 +31,16 @@
       --envelope-bg: #fbcfe8;
       --envelope-flap: #f472b6;
       --envelope-text: #881337;
-      --btn-glass-bg: rgba(255, 255, 255, 0.72);
+      --btn-glass-bg: rgba(255, 255, 255, 0.78);
       --btn-glass-border: rgba(212, 140, 158, 0.45);
       --btn-glass-text: #881337;
       --card-accent: #e11d48;
       --card-border: rgba(244, 114, 182, 0.65);
-    }
-
-    .theme-classic {
-      --bg-start: #450a0a;
-      --bg-mid: #7f1d1d;
-      --bg-end: #2a0404;
-      --text-main: #fef3c7;
-      --accent: #f59e0b;
-      --accent-soft: #fbbf24;
-      --envelope-bg: #991b1b;
-      --envelope-flap: #7f1d1d;
-      --envelope-text: #fef3c7;
-      --btn-glass-bg: rgba(255, 255, 255, 0.16);
-      --btn-glass-border: rgba(251, 191, 36, 0.35);
-      --btn-glass-text: #ffffff;
-      --card-accent: #b91c1c;
-      --card-border: rgba(245, 158, 11, 0.65);
-    }
-
-    .theme-midnight {
-      --bg-start: #09132b;
-      --bg-mid: #172554;
-      --bg-end: #020617;
-      --text-main: #e0f2fe;
-      --accent: #38bdf8;
-      --accent-soft: #7dd3fc;
-      --envelope-bg: #1e3a8a;
-      --envelope-flap: #172554;
-      --envelope-text: #e0f2fe;
-      --btn-glass-bg: rgba(255, 255, 255, 0.15);
-      --btn-glass-border: rgba(125, 211, 252, 0.35);
-      --btn-glass-text: #ffffff;
-      --card-accent: #0369a1;
-      --card-border: rgba(56, 189, 248, 0.65);
-    }
-
-    .theme-emerald {
-      --bg-start: #ecfdf5;
-      --bg-mid: #d1fae5;
-      --bg-end: #fefce8;
-      --text-main: #064e3b;
-      --accent: #059669;
-      --accent-soft: #34d399;
-      --envelope-bg: #a7f3d0;
-      --envelope-flap: #34d399;
-      --envelope-text: #064e3b;
-      --btn-glass-bg: rgba(255, 255, 255, 0.72);
-      --btn-glass-border: rgba(16, 185, 129, 0.4);
-      --btn-glass-text: #064e3b;
-      --card-accent: #047857;
-      --card-border: rgba(52, 211, 153, 0.65);
+      --card-title-color: #be123c;
+      --card-sub-color: #e11d48;
+      --btn-primary-from: #fb7185;
+      --btn-primary-to: #ec4899;
+      --corner-tint: rgba(244, 114, 182, 0.65);
     }
 
     /* =====================================================================
@@ -130,7 +84,89 @@
     .card-paper {
       background: linear-gradient(135deg, #fffdf9 0%, #fdf6ec 55%, #fbf0df 100%);
       border-color: var(--card-border);
-      box-shadow: 0 22px 50px -14px rgba(136, 19, 55, 0.25), 0 0 24px rgba(244, 114, 182, 0.14);
+      box-shadow: 0 22px 50px -14px rgba(15, 23, 42, 0.22), 0 0 26px var(--corner-tint);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card-inner-frame {
+      border-color: var(--corner-tint);
+    }
+
+    .card-corner-ornament {
+      color: var(--corner-tint);
+    }
+
+    .card-eyebrow,
+    .card-sender-label,
+    .card-accent-text {
+      color: var(--card-sub-color);
+    }
+
+    .card-title-text,
+    .card-sender-text {
+      color: var(--card-title-color);
+    }
+
+    .card-divider {
+      background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+    }
+
+    .theme-primary-btn {
+      background: linear-gradient(135deg, var(--btn-primary-from), var(--btn-primary-to));
+    }
+
+    /* Các kiểu giao diện thiệp (Card Styles) */
+    .card-style-ice .card-paper {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.95) 55%, rgba(224, 242, 254, 0.94) 100%);
+      box-shadow: 0 22px 55px -12px rgba(14, 116, 144, 0.28), 0 0 32px rgba(125, 211, 252, 0.48), inset 0 0 24px rgba(255, 255, 255, 0.9);
+    }
+    .card-style-ice .envelope-box {
+      box-shadow: 0 20px 48px -12px rgba(14, 116, 144, 0.32), inset 0 0 28px rgba(255, 255, 255, 0.7), 0 0 24px rgba(186, 230, 253, 0.55);
+    }
+    .card-style-ice::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.65) 0%, transparent 38%),
+        radial-gradient(circle at 82% 24%, rgba(186, 230, 253, 0.42) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(224, 242, 254, 0.45) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    @keyframes auroraShift {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.72; }
+      50% { transform: translateY(-10px) scale(1.06); opacity: 0.95; }
+    }
+    .card-style-aurora::before {
+      content: '';
+      position: absolute;
+      inset: -15% -20% auto -20%;
+      height: 55%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(167, 243, 208, 0.38) 0%, rgba(196, 181, 253, 0.32) 45%, transparent 72%);
+      filter: blur(18px);
+      animation: auroraShift 7s ease-in-out infinite;
+      z-index: 1;
+    }
+    .card-style-aurora .card-paper {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.97) 0%, rgba(250, 245, 255, 0.95) 60%, rgba(240, 253, 250, 0.95) 100%);
+      border-radius: 2.2rem;
+    }
+
+    .card-style-storybook .card-paper {
+      background: linear-gradient(180deg, #fffef9 0%, #fff8eb 100%);
+      border-style: dashed;
+      border-width: 3px;
+    }
+    .card-style-storybook .card-inner-frame {
+      border-style: dotted;
+      border-width: 2px;
+    }
+    .card-style-storybook .envelope-box {
+      border-style: dashed;
+      border-width: 2px;
     }
 
     /* Phong bì */
@@ -435,54 +471,39 @@
           </div>
         </div>
 
-        <!-- TAB 2: GIAO DIỆN, MINI GAME & HIỆU ỨNG -->
+        <!-- TAB 2: GIAO DIỆN, BẢNG MÀU PASTEL & NHÂN VẬT -->
         <div id="tab-design" class="editor-tab-pane hidden space-y-5">
-          <!-- Chọn Chủ đề màu sắc -->
+          <!-- 1. Kiểu giao diện thiệp -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-rose-800/80 mb-2.5">
-              Tone màu chủ đạo
-            </label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" data-theme="pastel"
-                class="theme-choice p-3 rounded-2xl border-2 border-rose-400 bg-gradient-to-br from-pink-100 to-rose-200 text-left transition-all">
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="w-4 h-4 rounded-full bg-pink-300 border border-rose-500"></span>
-                  <span class="w-4 h-4 rounded-full bg-rose-400"></span>
-                </div>
-                <p class="text-xs font-bold text-rose-950">Hồng Pastel</p>
-                <p class="text-[10px] text-rose-700/80">Ngọt ngào &amp; ấm áp</p>
-              </button>
-
-              <button type="button" data-theme="classic"
-                class="theme-choice p-3 rounded-2xl border-2 border-pink-100 bg-gradient-to-br from-red-800 to-red-950 text-left transition-all">
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="w-4 h-4 rounded-full bg-red-600 border border-amber-300"></span>
-                  <span class="w-4 h-4 rounded-full bg-amber-400"></span>
-                </div>
-                <p class="text-xs font-bold text-amber-100">Đỏ Cổ Điển</p>
-                <p class="text-[10px] text-amber-200/80">Sang trọng ánh kim</p>
-              </button>
-
-              <button type="button" data-theme="midnight"
-                class="theme-choice p-3 rounded-2xl border-2 border-pink-100 bg-gradient-to-br from-blue-900 to-slate-950 text-left transition-all">
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="w-4 h-4 rounded-full bg-blue-700 border border-sky-300"></span>
-                  <span class="w-4 h-4 rounded-full bg-sky-300"></span>
-                </div>
-                <p class="text-xs font-bold text-sky-100">Đêm Đông Tuyết</p>
-                <p class="text-[10px] text-sky-200/80">Lung linh trời sao</p>
-              </button>
-
-              <button type="button" data-theme="emerald"
-                class="theme-choice p-3 rounded-2xl border-2 border-pink-100 bg-gradient-to-br from-emerald-100 to-teal-200 text-left transition-all">
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="w-4 h-4 rounded-full bg-emerald-400 border border-emerald-700"></span>
-                  <span class="w-4 h-4 rounded-full bg-amber-200"></span>
-                </div>
-                <p class="text-xs font-bold text-emerald-950">Thông Xanh Kem</p>
-                <p class="text-[10px] text-emerald-800/80">Tươi mát nhẹ nhàng</p>
-              </button>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-rose-800/80">
+                ✨ Kiểu giao diện thiệp
+              </label>
+              <span class="text-[10px] font-semibold text-rose-500">4 phong cách</span>
             </div>
+            <div id="cardStyleChoicesGrid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- 2. Bảng màu Pastel & Lễ hội -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-rose-800/80">
+                🎨 Bảng màu Pastel &amp; Lễ hội
+              </label>
+              <span class="text-[10px] font-semibold text-rose-500">12 bảng màu</span>
+            </div>
+            <div id="themeChoicesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- 3. Chọn Nhân vật (Lâu đài Băng Giá & Noel nổi tiếng) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-rose-800/80">
+                ❄️ Nhân vật trên thiệp
+              </label>
+              <span class="text-[10px] font-semibold text-rose-500">12 nhân vật</span>
+            </div>
+            <div id="characterChoicesGrid" class="space-y-3"></div>
           </div>
 
           <!-- Cài đặt Mini Game mở thiệp -->
@@ -722,12 +743,12 @@
 
               <div class="flex flex-col items-center gap-4">
                 <button id="openCardSealBtn"
-                  class="wax-seal w-18 h-18 w-[72px] h-[72px] rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
-                  <span class="text-3xl drop-shadow-sm">🎅</span>
+                  class="wax-seal w-[72px] h-[72px] rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
+                  <span id="envelopeSealIcon" class="text-3xl drop-shadow-sm">🎅</span>
                 </button>
 
                 <button id="openCardBtn"
-                  class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-rose-500 text-white font-bold text-sm sm:text-base shadow-xl hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                  class="theme-primary-btn w-full py-3 px-5 rounded-2xl text-white font-bold text-sm sm:text-base shadow-xl hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
                   <span id="openCardBtnText">Chơi Mini Game Mở Thiệp</span>
                   <span>🎁</span>
                 </button>
@@ -743,7 +764,7 @@
           <div id="miniGameView" class="hidden w-full max-w-sm mx-auto text-center animate-card-reveal">
             <div class="envelope-box relative rounded-3xl p-4 sm:p-5 border border-white/30 overflow-hidden">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider opacity-85">
+                <span id="miniGameHeaderBadge" class="text-[11px] font-bold uppercase tracking-wider opacity-85">
                   🎅 Thử Thách Mở Thiệp
                 </span>
                 <span id="gameScoreBadge" class="px-3 py-1 rounded-full bg-white/80 text-rose-700 text-xs font-bold shadow-sm">
@@ -757,7 +778,7 @@
 
               <div class="w-full h-2.5 bg-white/45 rounded-full overflow-hidden mb-3 shadow-inner">
                 <div id="gameProgressBar"
-                  class="h-full w-0 bg-gradient-to-r from-rose-400 via-pink-500 to-amber-400 rounded-full transition-all duration-300"></div>
+                  class="theme-primary-btn h-full w-0 rounded-full transition-all duration-300"></div>
               </div>
 
               <div id="gameArena"
@@ -783,57 +804,40 @@
           <!-- 3. NỘI DUNG THIỆP ĐÃ MỞ -->
           <div id="cardView" class="hidden w-full max-w-md mx-auto">
             <div class="card-paper relative rounded-3xl p-5 sm:p-7 text-slate-800 border-2 overflow-hidden animate-card-reveal">
-              <div class="absolute inset-2.5 rounded-2xl border border-rose-300/40 pointer-events-none"></div>
+              <div class="card-inner-frame absolute inset-2.5 rounded-2xl border pointer-events-none"></div>
 
-              <span class="absolute top-4 left-4 text-pink-400/60 text-sm select-none">❄</span>
-              <span class="absolute top-4 right-4 text-pink-400/60 text-sm select-none">❄</span>
-              <span class="absolute bottom-4 left-4 text-pink-400/60 text-sm select-none">❄</span>
-              <span class="absolute bottom-4 right-4 text-pink-400/60 text-sm select-none">❄</span>
+              <span class="card-corner-ornament absolute top-4 left-4 text-sm select-none">❄</span>
+              <span class="card-corner-ornament absolute top-4 right-4 text-sm select-none">❄</span>
+              <span class="card-corner-ornament absolute bottom-4 left-4 text-sm select-none">❄</span>
+              <span class="card-corner-ornament absolute bottom-4 right-4 text-sm select-none">❄</span>
 
-              <!-- Minh họa Ông Già Noel & Cây thông Pastel -->
-              <div class="relative z-10 flex items-end justify-center gap-2 mb-2">
-                <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-sm animate-float" viewBox="0 0 110 110" fill="none">
-                  <path d="M24 44 C30 14, 72 10, 86 38 L82 46 L24 44 Z" fill="#f43f5e"/>
-                  <circle cx="88" cy="40" r="8" fill="#ffffff" stroke="#fce7f3" stroke-width="1.5"/>
-                  <rect x="20" y="39" width="66" height="13" rx="6.5" fill="#ffffff" stroke="#fce7f3" stroke-width="1.5"/>
-                  <circle cx="53" cy="64" r="24" fill="#ffe4d6"/>
-                  <path d="M27 64 C26 92, 80 92, 79 64 C71 74, 35 74, 27 64 Z" fill="#ffffff" stroke="#fce7f3" stroke-width="1.2"/>
-                  <path d="M53 69 C46 66, 38 69, 36 74 C43 75, 49 74, 53 71 C57 74, 63 75, 70 74 C68 69, 60 66, 53 69 Z" fill="#fff5f5"/>
-                  <circle cx="53" cy="66" r="4.5" fill="#fb7185"/>
-                  <circle cx="43" cy="59" r="2.6" fill="#4c0519"/>
-                  <circle cx="63" cy="59" r="2.6" fill="#4c0519"/>
-                  <ellipse cx="37" cy="65" rx="4.5" ry="2.8" fill="#f9a8d4" opacity="0.75"/>
-                  <ellipse cx="69" cy="65" rx="4.5" ry="2.8" fill="#f9a8d4" opacity="0.75"/>
-                </svg>
+              <!-- Huy hiệu kiểu giao diện đặc biệt (Lâu đài băng / Cực quang) -->
+              <div id="cardStyleDecoration" class="hidden relative z-10 text-center text-[11px] font-bold tracking-[0.25em] uppercase mb-1 card-accent-text opacity-85">
+                ❄️ ✦ ❄️
+              </div>
 
-                <svg class="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-sm mb-1" viewBox="0 0 120 120" fill="none">
-                  <path class="animate-twinkle origin-center" style="transform-box: fill-box;" d="M60 8 L63.5 17 L73 17.5 L65.5 23.5 L68 33 L60 27.5 L52 33 L54.5 23.5 L47 17.5 L56.5 17 Z" fill="#f59e0b"/>
-                  <path d="M60 24 L36 56 L84 56 Z" fill="#34d399"/>
-                  <path d="M60 40 L28 76 L92 76 Z" fill="#10b981"/>
-                  <path d="M60 56 L22 96 L98 96 Z" fill="#059669"/>
-                  <rect x="53" y="96" width="14" height="14" rx="2" fill="#b45309"/>
-                  <circle cx="52" cy="48" r="4" fill="#f472b6"/>
-                  <circle cx="68" cy="52" r="3.5" fill="#fde047"/>
-                  <circle cx="46" cy="68" r="4" fill="#fbcfe8"/>
-                  <circle cx="66" cy="70" r="4" fill="#fb7185"/>
-                  <circle cx="42" cy="88" r="4.2" fill="#fde047"/>
-                  <circle cx="74" cy="88" r="4.2" fill="#f472b6"/>
-                </svg>
+              <!-- Minh họa Nhân Vật & Bối Cảnh (Lâu Đài Băng Giá / Cây Thông) -->
+              <div class="relative z-10 flex items-end justify-center gap-2.5 mb-2">
+                <div id="cardCharacterSlot" title="Nhấn vào nhân vật để nhận phép màu Giáng Sinh!"
+                  class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-sm animate-float cursor-pointer select-none flex items-center justify-center transition-transform hover:scale-105 active:scale-95"></div>
+
+                <div id="cardCompanionSlot"
+                  class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-sm mb-1 flex items-center justify-center select-none"></div>
               </div>
 
               <div class="relative z-10 text-center mb-4">
-                <p class="text-[11px] uppercase tracking-[0.22em] text-rose-500 font-bold mb-0.5">
+                <p id="cardEyebrowText" class="card-eyebrow text-[11px] uppercase tracking-[0.22em] font-bold mb-0.5">
                   Merry Christmas 2026
                 </p>
-                <h2 id="cardTitle" class="font-script text-3xl sm:text-4xl text-rose-700 leading-tight">
+                <h2 id="cardTitle" class="card-title-text font-script text-3xl sm:text-4xl leading-tight">
                   Giáng Sinh An Lành
                 </h2>
-                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-pink-400 to-transparent mx-auto mt-2"></div>
+                <div class="card-divider w-16 h-0.5 mx-auto mt-2"></div>
               </div>
 
               <div class="relative z-10 space-y-3 px-1 sm:px-2">
-                <p class="font-serif-festive text-base sm:text-lg font-semibold text-rose-900">
-                  Gửi đến <span id="cardRecipient" class="text-rose-600">Minh Anh</span>,
+                <p class="font-serif-festive text-base sm:text-lg font-semibold text-slate-800">
+                  Gửi đến <span id="cardRecipient" class="card-accent-text">Minh Anh</span>,
                 </p>
 
                 <p id="cardMessage" class="text-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
@@ -841,18 +845,18 @@
                 </p>
 
                 <div class="pt-3 text-right">
-                  <p class="text-[10px] uppercase tracking-widest text-rose-400 font-bold">Thân tặng</p>
-                  <p id="cardSender" class="font-script text-2xl sm:text-3xl text-rose-700">Một người bạn</p>
+                  <p class="card-sender-label text-[10px] uppercase tracking-widest font-bold">Thân tặng</p>
+                  <p id="cardSender" class="card-sender-text font-script text-2xl sm:text-3xl">Một người bạn</p>
                 </div>
               </div>
 
-              <div class="relative z-10 mt-5 pt-4 border-t border-pink-200 flex flex-wrap items-center justify-center gap-2">
+              <div class="relative z-10 mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-2">
                 <button id="closeCardBtn"
-                  class="px-3.5 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-rose-800 text-xs font-bold border border-pink-200 transition-all active:scale-95">
+                  class="px-3.5 py-2 rounded-xl bg-white/80 hover:bg-white text-slate-700 text-xs font-bold border border-slate-200 transition-all active:scale-95 shadow-sm">
                   Đóng phong bì
                 </button>
                 <button id="createOwnCardBtn"
-                  class="hidden px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:brightness-105 text-white text-xs font-bold shadow-md transition-all active:scale-95">
+                  class="theme-primary-btn hidden px-3.5 py-2 rounded-xl hover:brightness-105 text-white text-xs font-bold shadow-md transition-all active:scale-95">
                   ✨ Tạo thiệp QR của bạn
                 </button>
               </div>
@@ -923,7 +927,7 @@
         <!-- Khung xem trước thẻ QR đẹp mắt -->
         <div id="qrCardMiniPreview" class="rounded-2xl p-4 text-center border border-pink-200 transition-all"
           style="background: linear-gradient(160deg, #ffdde1 0%, #f8c8dc 100%);">
-          <p class="text-lg leading-none mb-1">🎅</p>
+          <p id="qrMiniBadge" class="text-lg leading-none mb-1">🎅</p>
           <p id="qrMiniTitle" class="font-serif-festive font-bold text-rose-900 text-sm truncate">Giáng Sinh An Lành</p>
           <p id="qrMiniTo" class="text-[11px] font-semibold text-rose-700 mb-3 truncate">Gửi đến: Minh Anh</p>
 
@@ -1003,10 +1007,475 @@
     };
 
     const THEME_CONFIG = {
-      pastel:   { bg1: '#ffdde1', bg2: '#f8c8dc', accent: '#d48c9e', text: '#881337', subtext: '#9f1239' },
-      classic:  { bg1: '#7f1d1d', bg2: '#450a0a', accent: '#f59e0b', text: '#fef08a', subtext: '#ffffff' },
-      midnight: { bg1: '#172554', bg2: '#09132b', accent: '#38bdf8', text: '#e0f2fe', subtext: '#ffffff' },
-      emerald:  { bg1: '#d1fae5', bg2: '#a7f3d0', accent: '#059669', text: '#064e3b', subtext: '#047857' }
+      pastel: {
+        name: "Hồng Phấn",
+        tag: "Pastel",
+        desc: "Ngọt ngào & ấm áp",
+        bg1: '#ffdde1', bg2: '#f8c8dc', bgEnd: '#fff0f5',
+        envBg: '#fbcfe8', envFlap: '#f472b6',
+        accent: '#e11d48', accentSoft: '#f472b6',
+        text: '#881337', subtext: '#9f1239',
+        cardTitle: '#be123c', cardSub: '#e11d48',
+        btnFrom: '#fb7185', btnTo: '#ec4899',
+        dark: false
+      },
+      ice: {
+        name: "Băng Giá",
+        tag: "Pastel",
+        desc: "Lâu đài pha lê tuyết",
+        bg1: '#e0f2fe', bg2: '#bae6fd', bgEnd: '#f0f9ff',
+        envBg: '#cffafe', envFlap: '#7dd3fc',
+        accent: '#0284c7', accentSoft: '#38bdf8',
+        text: '#0c4a6e', subtext: '#0369a1',
+        cardTitle: '#0369a1', cardSub: '#0284c7',
+        btnFrom: '#38bdf8', btnTo: '#0284c7',
+        dark: false
+      },
+      lavender: {
+        name: "Oải Hương",
+        tag: "Pastel",
+        desc: "Tím dịu dàng mộng mơ",
+        bg1: '#f3e8ff', bg2: '#e9d5ff', bgEnd: '#faf5ff',
+        envBg: '#f3e8ff', envFlap: '#d8b4fe',
+        accent: '#9333ea', accentSoft: '#c084fc',
+        text: '#581c87', subtext: '#7e22ce',
+        cardTitle: '#7e22ce', cardSub: '#9333ea',
+        btnFrom: '#a855f7', btnTo: '#ec4899',
+        dark: false
+      },
+      peach: {
+        name: "Đào Mật",
+        tag: "Pastel",
+        desc: "Cam đào rạng rỡ",
+        bg1: '#ffedd5', bg2: '#fed7aa', bgEnd: '#fff7ed',
+        envBg: '#ffedd5', envFlap: '#fdba74',
+        accent: '#ea580c', accentSoft: '#fb923c',
+        text: '#9a3412', subtext: '#c2410c',
+        cardTitle: '#c2410c', cardSub: '#ea580c',
+        btnFrom: '#fb923c', btnTo: '#f43f5e',
+        dark: false
+      },
+      mint: {
+        name: "Bạc Hà",
+        tag: "Pastel",
+        desc: "Thanh mát kẹo ngọt",
+        bg1: '#ccfbf1', bg2: '#99f6e4', bgEnd: '#f0fdfa',
+        envBg: '#ccfbf1', envFlap: '#5eead4',
+        accent: '#0d9488', accentSoft: '#2dd4bf',
+        text: '#115e59', subtext: '#0f766e',
+        cardTitle: '#0f766e', cardSub: '#0d9488',
+        btnFrom: '#14b8a6', btnTo: '#0ea5e9',
+        dark: false
+      },
+      butter: {
+        name: "Vàng Bơ",
+        tag: "Pastel",
+        desc: "Nắng ấm mật ong",
+        bg1: '#fef9c3', bg2: '#fde68a', bgEnd: '#fefce8',
+        envBg: '#fef3c7', envFlap: '#fcd34d',
+        accent: '#d97706', accentSoft: '#fbbf24',
+        text: '#854d0e', subtext: '#a16207',
+        cardTitle: '#a16207', cardSub: '#d97706',
+        btnFrom: '#f59e0b', btnTo: '#fb7185',
+        dark: false
+      },
+      matcha: {
+        name: "Matcha Kem",
+        tag: "Pastel",
+        desc: "Xanh lá dịu mắt",
+        bg1: '#ecfccb', bg2: '#d9f99d', bgEnd: '#f7fee7',
+        envBg: '#ecfccb', envFlap: '#bef264',
+        accent: '#65a30d', accentSoft: '#a3e635',
+        text: '#365314', subtext: '#4d7c0f',
+        cardTitle: '#3f6212', cardSub: '#65a30d',
+        btnFrom: '#84cc16', btnTo: '#10b981',
+        dark: false
+      },
+      berry: {
+        name: "Việt Quất Sữa",
+        tag: "Pastel",
+        desc: "Xanh tím ngọt dịu",
+        bg1: '#e0e7ff', bg2: '#c7d2fe', bgEnd: '#eef2ff',
+        envBg: '#e0e7ff', envFlap: '#a5b4fc',
+        accent: '#4f46e5', accentSoft: '#818cf8',
+        text: '#312e81', subtext: '#4338ca',
+        cardTitle: '#3730a3', cardSub: '#4f46e5',
+        btnFrom: '#6366f1', btnTo: '#a855f7',
+        dark: false
+      },
+      cocoa: {
+        name: "Cacao Sữa",
+        tag: "Pastel",
+        desc: "Nâu kem ấm cúng",
+        bg1: '#f5ebe0', bg2: '#e3d5ca', bgEnd: '#fdf8f5',
+        envBg: '#ede0d4', envFlap: '#d5bdaf',
+        accent: '#9c6644', accentSoft: '#b08968',
+        text: '#5c3d2e', subtext: '#7f5539',
+        cardTitle: '#6f4e37', cardSub: '#9c6644',
+        btnFrom: '#b08968', btnTo: '#e07a5f',
+        dark: false
+      },
+      emerald: {
+        name: "Thông Xanh Kem",
+        tag: "Pastel",
+        desc: "Tươi mát nhẹ nhàng",
+        bg1: '#d1fae5', bg2: '#a7f3d0', bgEnd: '#ecfdf5',
+        envBg: '#a7f3d0', envFlap: '#34d399',
+        accent: '#059669', accentSoft: '#34d399',
+        text: '#064e3b', subtext: '#047857',
+        cardTitle: '#047857', cardSub: '#059669',
+        btnFrom: '#10b981', btnTo: '#059669',
+        dark: false
+      },
+      classic: {
+        name: "Đỏ Cổ Điển",
+        tag: "Lễ hội",
+        desc: "Sang trọng ánh kim",
+        bg1: '#7f1d1d', bg2: '#450a0a', bgEnd: '#991b1b',
+        envBg: '#991b1b', envFlap: '#7f1d1d',
+        accent: '#f59e0b', accentSoft: '#fbbf24',
+        text: '#fef08a', subtext: '#fde68a',
+        cardTitle: '#b91c1c', cardSub: '#d97706',
+        btnFrom: '#dc2626', btnTo: '#d97706',
+        dark: true
+      },
+      midnight: {
+        name: "Đêm Tuyết Sao",
+        tag: "Lễ hội",
+        desc: "Lung linh trời sao",
+        bg1: '#172554', bg2: '#09132b', bgEnd: '#1e3a8a',
+        envBg: '#1e3a8a', envFlap: '#172554',
+        accent: '#38bdf8', accentSoft: '#7dd3fc',
+        text: '#e0f2fe', subtext: '#bae6fd',
+        cardTitle: '#0369a1', cardSub: '#0284c7',
+        btnFrom: '#0284c7', btnTo: '#6366f1',
+        dark: true
+      }
+    };
+
+    const CARD_STYLE_CONFIG = {
+      classic:   { name: "Cổ điển Ấm áp", icon: "📜", desc: "Giấy kem viền kép", ornament: "❄", decoText: "", eyebrow: "Merry Christmas 2026" },
+      ice:       { name: "Lâu Đài Băng", icon: "🏰", desc: "Pha lê băng lung linh", ornament: "❄", decoText: "❄️ ✦ ICE CASTLE ✦ ❄️", eyebrow: "Winter Magic 2026" },
+      aurora:    { name: "Cực Quang", icon: "🌌", desc: "Ánh sáng Bắc Cực", ornament: "✨", decoText: "✨ ✦ AURORA NOEL ✦ ✨", eyebrow: "Starry Wishes 2026" },
+      storybook: { name: "Thiệp Cổ Tích", icon: "📖", desc: "Viền tem thư dễ thương", ornament: "✦", decoText: "🎀 ✦ WINTER TALE ✦ 🎀", eyebrow: "Season's Greetings" }
+    };
+
+    const COMPANION_SVG = {
+      castle: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+        <defs>
+          <linearGradient id="iceWallGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="55%" stop-color="#7dd3fc"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+        <path class="animate-twinkle origin-center" style="transform-box: fill-box;" d="M22 24 L24 30 L30 32 L24 34 L22 40 L20 34 L14 32 L20 30 Z" fill="#7dd3fc"/>
+        <path class="animate-twinkle origin-center" style="transform-box: fill-box; animation-delay: 0.7s;" d="M96 20 L98 25 L103 27 L98 29 L96 34 L94 29 L89 27 L94 25 Z" fill="#bae6fd"/>
+        <rect x="24" y="64" width="18" height="44" rx="2" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>
+        <polygon points="22,64 33,40 44,64" fill="#38bdf8"/>
+        <rect x="78" y="64" width="18" height="44" rx="2" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>
+        <polygon points="76,64 87,40 98,64" fill="#38bdf8"/>
+        <rect x="40" y="50" width="40" height="58" rx="3" fill="url(#iceWallGrad)" stroke="#0284c7" stroke-width="1.5"/>
+        <polygon points="36,50 60,18 84,50" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+        <polygon points="52,28 60,12 68,28" fill="#bae6fd"/>
+        <path d="M51 108 V86 C51 78, 69 78, 69 86 V108 Z" fill="#0c4a6e" opacity="0.78"/>
+        <circle cx="60" cy="64" r="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4"/>
+        <rect x="16" y="106" width="88" height="6" rx="3" fill="#e0f2fe"/>
+      </svg>`,
+      tree: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+        <path class="animate-twinkle origin-center" style="transform-box: fill-box;" d="M60 8 L63.5 17 L73 17.5 L65.5 23.5 L68 33 L60 27.5 L52 33 L54.5 23.5 L47 17.5 L56.5 17 Z" fill="#f59e0b"/>
+        <path d="M60 24 L36 56 L84 56 Z" fill="#34d399"/>
+        <path d="M60 40 L28 76 L92 76 Z" fill="#10b981"/>
+        <path d="M60 56 L22 96 L98 96 Z" fill="#059669"/>
+        <rect x="53" y="96" width="14" height="14" rx="2" fill="#b45309"/>
+        <circle cx="52" cy="48" r="4" fill="#f472b6"/>
+        <circle cx="68" cy="52" r="3.5" fill="#fde047"/>
+        <circle cx="46" cy="68" r="4" fill="#fbcfe8"/>
+        <circle cx="66" cy="70" r="4" fill="#fb7185"/>
+        <circle cx="42" cy="88" r="4.2" fill="#fde047"/>
+        <circle cx="74" cy="88" r="4.2" fill="#f472b6"/>
+      </svg>`
+    };
+
+    const CHARACTER_CONFIG = {
+      'ice-queen': {
+        name: "Nữ Hoàng Băng",
+        group: "frozen",
+        emoji: "❄️",
+        companion: "castle",
+        quote: "Phép thuật băng giá gửi ngàn lời chúc ấm áp đến bạn! ❄️✨",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <circle cx="24" cy="40" r="5" fill="#bae6fd" opacity="0.8"/>
+          <path d="M24 31 V49 M15 40 H33 M18 34 L30 46 M30 34 L18 46" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M40 34 C34 48, 34 72, 28 88 C36 90, 42 82, 44 68 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.2"/>
+          <path d="M35 88 C35 76, 85 76, 85 88 L90 110 H30 Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
+          <path d="M46 78 L60 92 L74 78" fill="#e0f2fe"/>
+          <path d="M44 36 C44 18, 76 18, 76 36" fill="#fef08a"/>
+          <polygon points="46,24 52,14 60,22 68,14 74,24" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.2"/>
+          <circle cx="60" cy="48" r="19" fill="#ffe8d6"/>
+          <path d="M42 44 C46 30, 74 30, 78 44 C70 36, 50 36, 42 44 Z" fill="#fde047"/>
+          <circle cx="53" cy="48" r="2.3" fill="#0369a1"/>
+          <circle cx="67" cy="48" r="2.3" fill="#0369a1"/>
+          <ellipse cx="48" cy="53" rx="3.4" ry="2" fill="#fda4af" opacity="0.65"/>
+          <ellipse cx="72" cy="53" rx="3.4" ry="2" fill="#fda4af" opacity="0.65"/>
+          <path d="M55 56 Q60 60 65 56" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <circle cx="96" cy="54" r="3" fill="#7dd3fc"/>
+          <circle cx="90" cy="64" r="2" fill="#bae6fd"/>
+        </svg>`
+      },
+      'snow-princess': {
+        name: "Công Chúa Tuyết",
+        group: "frozen",
+        emoji: "👑",
+        companion: "castle",
+        quote: "Mùa đông sẽ thật ấm áp khi có yêu thương bên cạnh! 👑💖",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <path d="M35 84 C36 72, 84 72, 85 84 L92 110 H28 Z" fill="#be185d"/>
+          <path d="M46 76 L60 90 L74 76" fill="#0f766e"/>
+          <path d="M38 46 C34 62, 33 78, 36 88" stroke="#9a3412" stroke-width="7" stroke-linecap="round"/>
+          <path d="M82 46 C86 62, 87 78, 84 88" stroke="#9a3412" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="36" cy="88" r="3.5" fill="#f472b6"/>
+          <circle cx="84" cy="88" r="3.5" fill="#f472b6"/>
+          <circle cx="60" cy="48" r="19" fill="#ffe4d6"/>
+          <path d="M40 44 C42 22, 78 22, 80 44 C72 34, 48 34, 40 44 Z" fill="#9a3412"/>
+          <path d="M62 29 C65 32, 68 37, 68 41" stroke="#fef9c3" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="53" cy="48" r="2.3" fill="#1e293b"/>
+          <circle cx="67" cy="48" r="2.3" fill="#1e293b"/>
+          <circle cx="48" cy="52" r="1" fill="#e11d48" opacity="0.55"/>
+          <circle cx="72" cy="52" r="1" fill="#e11d48" opacity="0.55"/>
+          <path d="M55 56 Q60 61 65 56" stroke="#be123c" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <polygon points="50,24 55,16 60,22 65,16 70,24" fill="#fbbf24" stroke="#d97706" stroke-width="1"/>
+        </svg>`
+      },
+      'happy-snowman': {
+        name: "Người Tuyết Vui",
+        group: "frozen",
+        emoji: "⛄",
+        companion: "castle",
+        quote: "Xin chào! Tớ thích những cái ôm thật ấm áp! ⛄💛",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <path d="M38 72 L18 58 M24 62 L19 52 M82 72 L102 58 M96 62 L101 52" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="60" cy="96" rx="22" ry="16" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+          <ellipse cx="60" cy="72" rx="16" ry="13" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+          <rect x="44" y="59" width="32" height="7" rx="3.5" fill="#38bdf8"/>
+          <rect x="66" y="61" width="7" height="16" rx="3" fill="#7dd3fc"/>
+          <ellipse cx="60" cy="42" rx="18" ry="19" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+          <path d="M55 24 L52 14 M60 23 L60 12 M65 24 L69 15" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="53" cy="36" r="2.8" fill="#0f172a"/>
+          <circle cx="67" cy="36" r="2.8" fill="#0f172a"/>
+          <polygon points="59,41 78,45 59,48" fill="#f97316"/>
+          <path d="M50 50 Q60 57 70 50" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="57" y="51" width="6" height="4" rx="1" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+          <circle cx="60" cy="72" r="2.5" fill="#1e293b"/>
+          <circle cx="60" cy="88" r="2.5" fill="#1e293b"/>
+          <circle cx="60" cy="98" r="2.5" fill="#1e293b"/>
+        </svg>`
+      },
+      'arctic-reindeer': {
+        name: "Tuần Lộc Băng",
+        group: "frozen",
+        emoji: "🦌",
+        companion: "castle",
+        quote: "Cùng xe trượt băng phiêu lưu qua lâu đài tuyết nào! 🦌❄️",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <path d="M40 34 L30 14 M35 24 L25 22 M33 20 L38 12" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M80 34 L90 14 M85 24 L95 22 M87 20 L82 12" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="36" cy="40" rx="9" ry="5" transform="rotate(-20 36 40)" fill="#a8a29e"/>
+          <ellipse cx="84" cy="40" rx="9" ry="5" transform="rotate(20 84 40)" fill="#a8a29e"/>
+          <path d="M36 92 C36 74, 84 74, 84 92 L86 110 H34 Z" fill="#78716c"/>
+          <rect x="40" y="74" width="40" height="10" rx="5" fill="#38bdf8"/>
+          <circle cx="60" cy="54" r="23" fill="#a8a29e"/>
+          <ellipse cx="60" cy="64" rx="14" ry="11" fill="#e7e5e4"/>
+          <circle cx="51" cy="48" r="3.4" fill="#1c1917"/>
+          <circle cx="69" cy="48" r="3.4" fill="#1c1917"/>
+          <circle cx="52" cy="47" r="1.2" fill="#ffffff"/>
+          <circle cx="70" cy="47" r="1.2" fill="#ffffff"/>
+          <ellipse cx="60" cy="61" rx="5" ry="3.5" fill="#44403c"/>
+          <path d="M54 69 Q60 73 66 69" stroke="#44403c" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>`
+      },
+      'santa': {
+        name: "Ông Già Noel",
+        group: "christmas",
+        emoji: "🎅",
+        companion: "tree",
+        quote: "Ho Ho Ho! Chúc bạn mùa Giáng Sinh tràn ngập quà vui! 🎅🎁",
+        svg: `<svg class="w-full h-full" viewBox="0 0 110 110" fill="none">
+          <path d="M24 44 C30 14, 72 10, 86 38 L82 46 L24 44 Z" fill="#f43f5e"/>
+          <circle cx="88" cy="40" r="8" fill="#ffffff" stroke="#fce7f3" stroke-width="1.5"/>
+          <rect x="20" y="39" width="66" height="13" rx="6.5" fill="#ffffff" stroke="#fce7f3" stroke-width="1.5"/>
+          <circle cx="53" cy="64" r="24" fill="#ffe4d6"/>
+          <path d="M27 64 C26 92, 80 92, 79 64 C71 74, 35 74, 27 64 Z" fill="#ffffff" stroke="#fce7f3" stroke-width="1.2"/>
+          <path d="M53 69 C46 66, 38 69, 36 74 C43 75, 49 74, 53 71 C57 74, 63 75, 70 74 C68 69, 60 66, 53 69 Z" fill="#fff5f5"/>
+          <circle cx="53" cy="66" r="4.5" fill="#fb7185"/>
+          <circle cx="43" cy="59" r="2.6" fill="#4c0519"/>
+          <circle cx="63" cy="59" r="2.6" fill="#4c0519"/>
+          <ellipse cx="37" cy="65" rx="4.5" ry="2.8" fill="#f9a8d4" opacity="0.75"/>
+          <ellipse cx="69" cy="65" rx="4.5" ry="2.8" fill="#f9a8d4" opacity="0.75"/>
+        </svg>`
+      },
+      'rudolph': {
+        name: "Tuần Lộc Rudolph",
+        group: "christmas",
+        emoji: "🔴",
+        companion: "tree",
+        quote: "Chiếc mũi đỏ lấp lánh sẽ dẫn đường hạnh phúc đến bên bạn! 🔴🦌",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <path d="M40 34 L30 14 M35 24 L25 22 M33 20 L38 12" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M80 34 L90 14 M85 24 L95 22 M87 20 L82 12" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M36 92 C36 74, 84 74, 84 92 L86 110 H34 Z" fill="#b45309"/>
+          <rect x="40" y="75" width="40" height="9" rx="4.5" fill="#dc2626"/>
+          <circle cx="60" cy="87" r="5" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+          <circle cx="60" cy="54" r="23" fill="#d97706"/>
+          <ellipse cx="60" cy="64" rx="14" ry="11" fill="#fde68a"/>
+          <circle cx="51" cy="48" r="3" fill="#1c1917"/>
+          <circle cx="69" cy="48" r="3" fill="#1c1917"/>
+          <circle cx="60" cy="60" r="8" fill="#ef4444" opacity="0.28"/>
+          <circle cx="60" cy="60" r="5.5" fill="#ef4444"/>
+          <circle cx="58" cy="58" r="1.6" fill="#fecaca"/>
+          <path d="M54 69 Q60 73 66 69" stroke="#78350f" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>`
+      },
+      'grinch': {
+        name: "Yêu Tinh Grinch",
+        group: "christmas",
+        emoji: "💚",
+        companion: "tree",
+        quote: "Trái tim Grinch hôm nay to gấp 3 lần để chúc mừng bạn! 💚🎄",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <path d="M36 38 C42 14, 78 12, 88 36 L82 42 H36 Z" fill="#e11d48"/>
+          <circle cx="90" cy="36" r="7" fill="#ffffff"/>
+          <rect x="33" y="37" width="54" height="10" rx="5" fill="#ffffff"/>
+          <ellipse cx="60" cy="64" rx="23" ry="22" fill="#84cc16"/>
+          <path d="M46 53 L55 56 M74 53 L65 56" stroke="#365314" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="51" cy="59" r="3" fill="#fef08a"/>
+          <circle cx="69" cy="59" r="3" fill="#fef08a"/>
+          <circle cx="51" cy="59" r="1.4" fill="#1a2e05"/>
+          <circle cx="69" cy="59" r="1.4" fill="#1a2e05"/>
+          <path d="M46 72 Q60 80 74 71" stroke="#365314" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M60 92 C54 84, 42 86, 42 96 C42 103, 52 109, 60 113 C68 109, 78 103, 78 96 C78 86, 66 84, 60 92 Z" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+        </svg>`
+      },
+      'gingerbread': {
+        name: "Bé Bánh Gừng",
+        group: "christmas",
+        emoji: "🍪",
+        companion: "tree",
+        quote: "Ngọt ngào như chiếc bánh quy gừng mới ra lò đêm Noel! 🍪✨",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <path d="M24 68 C16 68, 16 80, 24 80 L40 80 L34 106 C32 112, 46 114, 48 106 L54 90 H66 L72 106 C74 114, 88 112, 86 106 L80 80 L96 80 C104 80, 104 68, 96 68 L78 66 C74 62, 46 62, 42 66 Z" fill="#b45309"/>
+          <circle cx="60" cy="40" r="22" fill="#b45309"/>
+          <path d="M42 29 Q48 34 54 29 Q60 34 66 29 Q72 34 78 29" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="52" cy="39" r="3" fill="#ffffff"/>
+          <circle cx="68" cy="39" r="3" fill="#ffffff"/>
+          <circle cx="52" cy="39" r="1.4" fill="#1e293b"/>
+          <circle cx="68" cy="39" r="1.4" fill="#1e293b"/>
+          <ellipse cx="46" cy="45" rx="3.5" ry="2" fill="#fda4af"/>
+          <ellipse cx="74" cy="45" rx="3.5" ry="2" fill="#fda4af"/>
+          <path d="M53 48 Q60 54 67 48" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <polygon points="50,62 60,68 50,74" fill="#e11d48"/>
+          <polygon points="70,62 60,68 70,74" fill="#e11d48"/>
+          <circle cx="60" cy="68" r="3.5" fill="#fb7185"/>
+          <circle cx="60" cy="80" r="3.5" fill="#34d399"/>
+          <circle cx="60" cy="90" r="3.5" fill="#f472b6"/>
+        </svg>`
+      },
+      'nutcracker': {
+        name: "Kẹp Hạt Dẻ",
+        group: "christmas",
+        emoji: "💂",
+        companion: "tree",
+        quote: "Chàng lính chì chúc bạn một năm mới mạnh mẽ và rực rỡ! 💂🌟",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <rect x="40" y="12" width="40" height="28" rx="4" fill="#1e293b"/>
+          <rect x="36" y="36" width="48" height="6" rx="3" fill="#f59e0b"/>
+          <circle cx="60" cy="24" r="5" fill="#fbbf24"/>
+          <rect x="36" y="76" width="48" height="34" rx="8" fill="#dc2626"/>
+          <line x1="60" y1="76" x2="60" y2="110" stroke="#fbbf24" stroke-width="3"/>
+          <circle cx="52" cy="86" r="2.5" fill="#fef08a"/>
+          <circle cx="68" cy="86" r="2.5" fill="#fef08a"/>
+          <circle cx="52" cy="98" r="2.5" fill="#fef08a"/>
+          <circle cx="68" cy="98" r="2.5" fill="#fef08a"/>
+          <rect x="42" y="42" width="36" height="34" rx="14" fill="#ffe4d6"/>
+          <circle cx="52" cy="54" r="2.6" fill="#1e293b"/>
+          <circle cx="68" cy="54" r="2.6" fill="#1e293b"/>
+          <ellipse cx="47" cy="60" rx="3.5" ry="2.2" fill="#fda4af"/>
+          <ellipse cx="73" cy="60" rx="3.5" ry="2.2" fill="#fda4af"/>
+          <path d="M40 65 Q50 58 60 65 Q70 58 80 65 Q70 70 60 67 Q50 70 40 65 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+          <rect x="52" y="69" width="16" height="6" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+        </svg>`
+      },
+      'penguin': {
+        name: "Chim Cánh Cụt",
+        group: "christmas",
+        emoji: "🐧",
+        companion: "tree",
+        quote: "Ủ ấm mùa đông bằng nụ cười thật tươi nhé! 🐧❄️",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <ellipse cx="60" cy="70" rx="28" ry="34" fill="#334155"/>
+          <ellipse cx="60" cy="74" rx="20" ry="26" fill="#f8fafc"/>
+          <path d="M38 36 C42 18, 78 18, 82 36 Z" fill="#f472b6"/>
+          <circle cx="60" cy="17" r="6" fill="#ffffff"/>
+          <rect x="35" y="34" width="50" height="8" rx="4" fill="#ffffff"/>
+          <circle cx="51" cy="54" r="3" fill="#0f172a"/>
+          <circle cx="69" cy="54" r="3" fill="#0f172a"/>
+          <ellipse cx="44" cy="59" rx="3.5" ry="2.2" fill="#fda4af"/>
+          <ellipse cx="76" cy="59" rx="3.5" ry="2.2" fill="#fda4af"/>
+          <polygon points="55,58 65,58 60,64" fill="#f59e0b"/>
+          <rect x="42" y="67" width="36" height="8" rx="4" fill="#fb7185"/>
+          <rect x="64" y="72" width="8" height="14" rx="3" fill="#f43f5e"/>
+          <ellipse cx="48" cy="105" rx="7" ry="4" fill="#f59e0b"/>
+          <ellipse cx="72" cy="105" rx="7" ry="4" fill="#f59e0b"/>
+        </svg>`
+      },
+      'polar-bear': {
+        name: "Gấu Bắc Cực",
+        group: "christmas",
+        emoji: "🐻‍❄️",
+        companion: "castle",
+        quote: "Nhâm nhi ly cacao ấm nóng và tận hưởng Giáng Sinh an lành! ☕🐻‍❄️",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <circle cx="40" cy="34" r="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="80" cy="34" r="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="40" cy="34" r="4.5" fill="#fbcfe8"/>
+          <circle cx="80" cy="34" r="4.5" fill="#fbcfe8"/>
+          <ellipse cx="60" cy="86" rx="28" ry="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="60" cy="52" r="23" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <path d="M50 30 L60 15 L72 30 Z" fill="#f43f5e"/>
+          <circle cx="60" cy="14" r="4.5" fill="#ffffff"/>
+          <rect x="47" y="28" width="26" height="6" rx="3" fill="#ffffff"/>
+          <circle cx="51" cy="50" r="2.8" fill="#1e293b"/>
+          <circle cx="69" cy="50" r="2.8" fill="#1e293b"/>
+          <ellipse cx="60" cy="58" rx="8" ry="6" fill="#f1f5f9"/>
+          <ellipse cx="60" cy="56" rx="4" ry="2.8" fill="#334155"/>
+          <ellipse cx="44" cy="55" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.75"/>
+          <ellipse cx="76" cy="55" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.75"/>
+          <rect x="40" y="71" width="40" height="8" rx="4" fill="#38bdf8"/>
+          <rect x="52" y="84" width="16" height="14" rx="3" fill="#e11d48"/>
+          <path d="M56 80 Q58 76 56 73 M64 80 Q66 76 64 73" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>`
+      },
+      'snow-angel': {
+        name: "Thiên Thần Tuyết",
+        group: "christmas",
+        emoji: "👼",
+        companion: "tree",
+        quote: "Những điều bình an và kỳ diệu nhất đang bay đến bên bạn! 👼✨",
+        svg: `<svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+          <ellipse cx="32" cy="70" rx="18" ry="11" transform="rotate(-24 32 70)" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.6"/>
+          <ellipse cx="88" cy="70" rx="18" ry="11" transform="rotate(24 88 70)" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.6"/>
+          <ellipse cx="60" cy="18" rx="16" ry="4.5" stroke="#fbbf24" stroke-width="3" fill="none"/>
+          <path d="M40 76 C40 66, 80 66, 80 76 L88 108 H32 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="18" fill="#ffe4d6"/>
+          <path d="M42 46 C42 26, 78 26, 78 46 C70 36, 50 36, 42 46 Z" fill="#fde047"/>
+          <circle cx="53" cy="49" r="2.3" fill="#334155"/>
+          <circle cx="67" cy="49" r="2.3" fill="#334155"/>
+          <ellipse cx="47" cy="54" rx="3.4" ry="2" fill="#fda4af" opacity="0.75"/>
+          <ellipse cx="73" cy="54" rx="3.4" ry="2" fill="#fda4af" opacity="0.75"/>
+          <path d="M55 57 Q60 61 65 57" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M60 80 L62.5 86 L69 86.5 L64 90.5 L65.5 97 L60 93.5 L54.5 97 L56 90.5 L51 86.5 L57.5 86 Z" fill="#fbbf24"/>
+        </svg>`
+      }
     };
 
     const state = {
@@ -1015,6 +1484,8 @@
       from: "Một người bạn",
       msg: PRESET_MESSAGES.friends,
       theme: "pastel",
+      cardStyle: "classic",
+      character: "santa",
       miniGame: true,
       giftCount: 5,
       santaEnabled: true,
@@ -1063,15 +1534,22 @@
       santaSleigh: document.getElementById('santaSleigh'),
       fxContainer: document.getElementById('fxContainer'),
 
+      // Design Pickers
+      cardStyleChoicesGrid: document.getElementById('cardStyleChoicesGrid'),
+      themeChoicesGrid: document.getElementById('themeChoicesGrid'),
+      characterChoicesGrid: document.getElementById('characterChoicesGrid'),
+
       envelopeView: document.getElementById('envelopeView'),
       envelopeTitle: document.getElementById('envelopeTitle'),
       envelopeRecipient: document.getElementById('envelopeRecipient'),
       openCardSealBtn: document.getElementById('openCardSealBtn'),
+      envelopeSealIcon: document.getElementById('envelopeSealIcon'),
       openCardBtn: document.getElementById('openCardBtn'),
       openCardBtnText: document.getElementById('openCardBtnText'),
       envelopeSubHint: document.getElementById('envelopeSubHint'),
 
       miniGameView: document.getElementById('miniGameView'),
+      miniGameHeaderBadge: document.getElementById('miniGameHeaderBadge'),
       gameScoreBadge: document.getElementById('gameScoreBadge'),
       gameInstruction: document.getElementById('gameInstruction'),
       gameProgressBar: document.getElementById('gameProgressBar'),
@@ -1080,6 +1558,10 @@
       skipGameBtn: document.getElementById('skipGameBtn'),
 
       cardView: document.getElementById('cardView'),
+      cardStyleDecoration: document.getElementById('cardStyleDecoration'),
+      cardCharacterSlot: document.getElementById('cardCharacterSlot'),
+      cardCompanionSlot: document.getElementById('cardCompanionSlot'),
+      cardEyebrowText: document.getElementById('cardEyebrowText'),
       cardTitle: document.getElementById('cardTitle'),
       cardRecipient: document.getElementById('cardRecipient'),
       cardMessage: document.getElementById('cardMessage'),
@@ -1096,6 +1578,7 @@
       downloadHostFileBtn: document.getElementById('downloadHostFileBtn'),
       qrInvalidOverlay: document.getElementById('qrInvalidOverlay'),
       qrCardMiniPreview: document.getElementById('qrCardMiniPreview'),
+      qrMiniBadge: document.getElementById('qrMiniBadge'),
       qrMiniTitle: document.getElementById('qrMiniTitle'),
       qrMiniTo: document.getElementById('qrMiniTo'),
       qrMiniCta: document.getElementById('qrMiniCta'),
@@ -1213,7 +1696,8 @@
         if (saved && isValidPublicUrl(saved)) return normalizeBaseUrl(saved);
       } catch (e) {}
 
-      return "";
+      // Mặc định dùng link GitHub Pages đã deploy
+      return "https://thangsabo.github.io/noel-card/";
     }
 
     function buildShareUrl() {
@@ -1225,6 +1709,8 @@
         f: state.from.trim(),
         m: state.msg.trim(),
         th: state.theme,
+        st: state.cardStyle,
+        ch: state.character,
         g: state.miniGame ? 1 : 0,
         gc: state.giftCount,
         s: state.santaEnabled ? 1 : 0,
@@ -1255,6 +1741,8 @@
           if (data.f) state.from = data.f;
           if (data.m) state.msg = data.m;
           if (data.th && THEME_CONFIG[data.th]) state.theme = data.th;
+          if (data.st && CARD_STYLE_CONFIG[data.st]) state.cardStyle = data.st;
+          if (data.ch && CHARACTER_CONFIG[data.ch]) state.character = data.ch;
           if (typeof data.g !== 'undefined') state.miniGame = Boolean(data.g);
           if (data.gc) state.giftCount = Number(data.gc) || 5;
           if (typeof data.s !== 'undefined') state.santaEnabled = Boolean(data.s);
@@ -1308,7 +1796,7 @@
         // Bỏ layout lưới Studio, cho cột sân khấu chiếm toàn màn hình
         el.appWorkspace.className = 'w-full min-h-screen p-0 m-0';
         el.studioPreviewColumn.className = 'flex w-full min-h-screen flex-col items-center justify-center';
-        el.interactiveStageWrapper.className = 'card-stage-bg relative w-full min-h-screen overflow-x-hidden flex flex-col';
+        el.interactiveStageWrapper.className = `card-stage-bg card-style-${state.cardStyle} relative w-full min-h-screen overflow-x-hidden flex flex-col`;
 
         el.backToStudioBtn.classList.remove('hidden');
         el.createOwnCardBtn.classList.remove('hidden');
@@ -1328,7 +1816,7 @@
         el.studioEditorPanel.classList.remove('hidden');
         el.studioPreviewColumn.className = 'hidden lg:flex lg:col-span-4 flex-col items-center gap-3';
         el.studioExportPanel.className = 'hidden lg:flex lg:col-span-3 flex-col gap-4';
-        el.interactiveStageWrapper.className = 'studio-phone-frame card-stage-bg relative w-full max-w-[360px] h-[640px] overflow-hidden flex flex-col';
+        el.interactiveStageWrapper.className = `studio-phone-frame card-stage-bg card-style-${state.cardStyle} relative w-full max-w-[360px] h-[640px] overflow-hidden flex flex-col`;
 
         el.backToStudioBtn.classList.add('hidden');
         el.createOwnCardBtn.classList.add('hidden');
@@ -1383,24 +1871,148 @@
 
     /**
      * =========================================================================
-     * 5. ĐỒNG BỘ TRẠNG THÁI LÊN GIAO DIỆN THIỆP & KHUNG QR
+     * 5. DỰNG BỘ CHỌN GIAO DIỆN, BẢNG MÀU PASTEL & NHÂN VẬT + ĐỒNG BỘ UI
      * =========================================================================
      */
+    function renderStudioDesignPickers() {
+      // 1. Kiểu giao diện thiệp
+      if (el.cardStyleChoicesGrid) {
+        el.cardStyleChoicesGrid.innerHTML = Object.entries(CARD_STYLE_CONFIG).map(([key, cfg]) => `
+          <button type="button" data-card-style="${key}"
+            class="card-style-choice p-2.5 rounded-2xl border-2 border-pink-100 bg-white hover:bg-pink-50/50 text-left transition-all flex items-start gap-2">
+            <span class="text-lg leading-none mt-0.5">${cfg.icon}</span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-rose-950 truncate">${cfg.name}</p>
+              <p class="text-[10px] text-rose-600/80 truncate">${cfg.desc}</p>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      // 2. Bảng màu Pastel & Lễ hội
+      if (el.themeChoicesGrid) {
+        el.themeChoicesGrid.innerHTML = Object.entries(THEME_CONFIG).map(([key, cfg]) => `
+          <button type="button" data-theme="${key}"
+            style="background: linear-gradient(145deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%); color: ${cfg.text};"
+            class="theme-choice p-2.5 rounded-2xl border-2 border-pink-100 text-left transition-all shadow-sm">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <div class="flex items-center gap-1">
+                <span class="w-3.5 h-3.5 rounded-full border border-white/80 shadow-xs" style="background:${cfg.bg1}"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-white/80 shadow-xs" style="background:${cfg.accent}"></span>
+              </div>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-white/55 text-slate-800">${cfg.tag}</span>
+            </div>
+            <p class="text-[11px] font-bold leading-tight truncate">${cfg.name}</p>
+            <p class="text-[9.5px] opacity-80 truncate">${cfg.desc}</p>
+          </button>
+        `).join('');
+      }
+
+      // 3. Nhân vật Lâu Đài Băng Giá & Noel nổi tiếng
+      if (el.characterChoicesGrid) {
+        const groups = [
+          { id: 'frozen', title: '❄️ Thế giới Lâu Đài Băng Giá' },
+          { id: 'christmas', title: '🎄 Nhân vật Giáng Sinh Nổi Tiếng' }
+        ];
+        el.characterChoicesGrid.innerHTML = groups.map(grp => {
+          const items = Object.entries(CHARACTER_CONFIG).filter(([, c]) => c.group === grp.id);
+          return `
+            <div class="space-y-1.5">
+              <p class="text-[11px] font-bold text-rose-800/85">${grp.title}</p>
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                ${items.map(([key, c]) => `
+                  <button type="button" data-character="${key}"
+                    class="character-choice p-2 rounded-2xl border-2 border-pink-100 bg-white hover:bg-pink-50/60 flex flex-col items-center gap-1 text-center transition-all">
+                    <div class="w-10 h-10 flex items-center justify-center pointer-events-none">${c.svg}</div>
+                    <span class="text-[10px] font-bold text-rose-950 leading-tight line-clamp-2">${c.name}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function applyThemeVariables(tCfg) {
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--bg-start', tCfg.bg1);
+      rootStyle.setProperty('--bg-mid', tCfg.bg2);
+      rootStyle.setProperty('--bg-end', tCfg.bgEnd);
+      rootStyle.setProperty('--text-main', tCfg.text);
+      rootStyle.setProperty('--accent', tCfg.accent);
+      rootStyle.setProperty('--accent-soft', tCfg.accentSoft);
+      rootStyle.setProperty('--envelope-bg', tCfg.envBg);
+      rootStyle.setProperty('--envelope-flap', tCfg.envFlap);
+      rootStyle.setProperty('--envelope-text', tCfg.text);
+      rootStyle.setProperty('--btn-glass-bg', tCfg.dark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.78)');
+      rootStyle.setProperty('--btn-glass-border', tCfg.dark ? 'rgba(255, 255, 255, 0.32)' : 'rgba(148, 163, 184, 0.35)');
+      rootStyle.setProperty('--btn-glass-text', tCfg.dark ? '#ffffff' : tCfg.text);
+      rootStyle.setProperty('--card-accent', tCfg.accent);
+      rootStyle.setProperty('--card-border', tCfg.accentSoft);
+      rootStyle.setProperty('--card-title-color', tCfg.cardTitle);
+      rootStyle.setProperty('--card-sub-color', tCfg.cardSub);
+      rootStyle.setProperty('--btn-primary-from', tCfg.btnFrom);
+      rootStyle.setProperty('--btn-primary-to', tCfg.btnTo);
+      rootStyle.setProperty('--corner-tint', tCfg.accentSoft);
+    }
+
     function applyStateToUI() {
-      // 1. Chủ đề màu sắc
-      const themeClasses = ['theme-pastel', 'theme-classic', 'theme-midnight', 'theme-emerald'];
-      document.body.classList.remove(...themeClasses);
-      document.body.classList.add(`theme-${state.theme}`);
+      // 1. Bảng màu & Kiểu giao diện
+      const tCfg = THEME_CONFIG[state.theme] || THEME_CONFIG.pastel;
+      const styleCfg = CARD_STYLE_CONFIG[state.cardStyle] || CARD_STYLE_CONFIG.classic;
+      const charCfg = CHARACTER_CONFIG[state.character] || CHARACTER_CONFIG.santa;
+
+      applyThemeVariables(tCfg);
+
+      const styleClasses = Object.keys(CARD_STYLE_CONFIG).map(k => `card-style-${k}`);
+      el.interactiveStageWrapper.classList.remove(...styleClasses);
+      el.interactiveStageWrapper.classList.add(`card-style-${state.cardStyle}`);
 
       document.querySelectorAll('.theme-choice').forEach(btn => {
         const active = btn.dataset.theme === state.theme;
-        btn.classList.toggle('border-rose-400', active);
+        btn.classList.toggle('border-rose-500', active);
         btn.classList.toggle('ring-2', active);
-        btn.classList.toggle('ring-rose-300/60', active);
+        btn.classList.toggle('ring-rose-300/70', active);
+        btn.classList.toggle('scale-[1.02]', active);
         btn.classList.toggle('border-pink-100', !active);
       });
 
-      // 2. Nội dung văn bản
+      document.querySelectorAll('.card-style-choice').forEach(btn => {
+        const active = btn.dataset.cardStyle === state.cardStyle;
+        btn.classList.toggle('border-rose-500', active);
+        btn.classList.toggle('bg-rose-50/70', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-rose-200', active);
+        btn.classList.toggle('border-pink-100', !active);
+      });
+
+      document.querySelectorAll('.character-choice').forEach(btn => {
+        const active = btn.dataset.character === state.character;
+        btn.classList.toggle('border-rose-500', active);
+        btn.classList.toggle('bg-rose-50', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-rose-200', active);
+        btn.classList.toggle('border-pink-100', !active);
+      });
+
+      // 2. Nhân vật & Bối cảnh trên thiệp
+      if (el.envelopeSealIcon) el.envelopeSealIcon.textContent = charCfg.emoji;
+      if (el.miniGameHeaderBadge) el.miniGameHeaderBadge.textContent = `${charCfg.emoji} Thử Thách Mở Thiệp`;
+      if (el.cardCharacterSlot) el.cardCharacterSlot.innerHTML = charCfg.svg;
+      const companionKey = (state.cardStyle === 'ice' && charCfg.group === 'frozen') || charCfg.companion === 'castle' ? 'castle' : 'tree';
+      if (el.cardCompanionSlot) el.cardCompanionSlot.innerHTML = COMPANION_SVG[companionKey];
+
+      document.querySelectorAll('.card-corner-ornament').forEach(node => {
+        node.textContent = styleCfg.ornament;
+      });
+      if (el.cardStyleDecoration) {
+        el.cardStyleDecoration.textContent = styleCfg.decoText;
+        el.cardStyleDecoration.classList.toggle('hidden', !styleCfg.decoText);
+      }
+      if (el.cardEyebrowText) el.cardEyebrowText.textContent = styleCfg.eyebrow;
+
+      // 3. Nội dung văn bản
       const safeTitle = state.title.trim() || "Giáng Sinh An Lành";
       const safeTo = state.to.trim() || "Người bạn thân mến";
       const safeFrom = state.from.trim() || "Một người bạn";
@@ -1415,7 +2027,7 @@
       el.cardMessage.textContent = safeMsg;
       el.msgCharCount.textContent = `${state.msg.length} / 300`;
 
-      // 3. Cài đặt Mini Game
+      // 4. Cài đặt Mini Game
       el.gameCountWrapper.classList.toggle('opacity-40', !state.miniGame);
       el.gameCountWrapper.classList.toggle('pointer-events-none', !state.miniGame);
       el.openCardBtnText.textContent = state.miniGame ? "Chơi Mini Game Mở Thiệp" : "Mở Thiệp Giáng Sinh";
@@ -1434,13 +2046,13 @@
         btn.classList.toggle('border-pink-200', !active);
       });
 
-      // 4. Nút Ông Già Noel
+      // 5. Nút Ông Già Noel
       el.callSantaBtn.classList.toggle('hidden', !state.santaEnabled);
       el.santaSleigh.classList.toggle('hidden', !state.santaEnabled);
 
-      // 5. Cập nhật khung xem trước thẻ QR nhỏ
-      const tCfg = THEME_CONFIG[state.theme] || THEME_CONFIG.pastel;
+      // 6. Cập nhật khung xem trước thẻ QR nhỏ
       el.qrCardMiniPreview.style.background = `linear-gradient(160deg, ${tCfg.bg1} 0%, ${tCfg.bg2} 100%)`;
+      if (el.qrMiniBadge) el.qrMiniBadge.textContent = charCfg.emoji;
       el.qrMiniTitle.textContent = safeTitle;
       el.qrMiniTitle.style.color = tCfg.text;
       el.qrMiniTo.textContent = `Gửi đến: ${safeTo}`;
@@ -1565,6 +2177,10 @@
         clone.querySelectorAll('head style:not([data-app-style])').forEach(s => s.remove());
         const qrBox = clone.querySelector('#qrcodePreview');
         if (qrBox) qrBox.innerHTML = '';
+        ['#cardStyleChoicesGrid', '#themeChoicesGrid', '#characterChoicesGrid', '#cardCharacterSlot', '#cardCompanionSlot'].forEach(sel => {
+          const node = clone.querySelector(sel);
+          if (node) node.innerHTML = '';
+        });
         const fxBox = clone.querySelector('#fxContainer');
         if (fxBox) fxBox.innerHTML = '';
         const arena = clone.querySelector('#gameArena');
@@ -1648,6 +2264,7 @@
       const ctx = canvas.getContext('2d');
 
       const theme = THEME_CONFIG[state.theme] || THEME_CONFIG.pastel;
+      const charCfg = CHARACTER_CONFIG[state.character] || CHARACTER_CONFIG.santa;
 
       // 1. Nền gradient chủ đề
       const grad = ctx.createLinearGradient(0, 0, W * 0.4, H);
@@ -1678,10 +2295,10 @@
       drawRoundedRect(ctx, 46, 46, W - 92, H - 92, 26);
       ctx.stroke();
 
-      // 4. Icon Ông Già Noel & Tiêu đề
+      // 4. Icon Nhân vật & Tiêu đề
       ctx.textAlign = "center";
       ctx.font = "64px sans-serif";
-      ctx.fillText("🎅", W / 2, 126);
+      ctx.fillText(charCfg.emoji, W / 2, 126);
 
       ctx.fillStyle = theme.text;
       ctx.font = "bold 52px 'Playfair Display', Georgia, serif";
@@ -2191,13 +2808,37 @@
         });
       });
 
-      // Chọn chủ đề màu
+      // Chọn kiểu giao diện, bảng màu Pastel & nhân vật
+      document.querySelectorAll('.card-style-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cardStyle = btn.dataset.cardStyle;
+          applyStateToUI();
+        });
+      });
+
       document.querySelectorAll('.theme-choice').forEach(btn => {
         btn.addEventListener('click', () => {
           state.theme = btn.dataset.theme;
           applyStateToUI();
         });
       });
+
+      document.querySelectorAll('.character-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.character = btn.dataset.character;
+          applyStateToUI();
+          const c = CHARACTER_CONFIG[state.character];
+          if (c) showToast(`Đã chọn nhân vật: ${c.name} ${c.emoji}`);
+        });
+      });
+
+      if (el.cardCharacterSlot) {
+        el.cardCharacterSlot.addEventListener('click', () => {
+          const c = CHARACTER_CONFIG[state.character];
+          spawnGiftShower(10);
+          if (c) showToast(c.quote);
+        });
+      }
 
       // Cài đặt Mini Game, Santa, Nhạc
       el.toggleMiniGame.addEventListener('change', e => {
@@ -2251,6 +2892,7 @@
 
     // Khởi chạy toàn bộ ứng dụng khi tải xong
     window.addEventListener('load', () => {
+      renderStudioDesignPickers();
       bindEvents();
       initSnowCanvas();
       loadInitialStateFromUrl();
